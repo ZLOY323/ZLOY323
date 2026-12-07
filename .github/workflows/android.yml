@@ -29,6 +29,38 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Fix Java and Kotlin compatibility
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          p = Path("extracted/Zhivivotnoe/app/build.gradle.kts")
+          s = p.read_text()
+
+          if "compileOptions" not in s:
+              s = s.replace(
+                  "android {",
+                  """android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }""",
+                  1
+              )
+          else:
+              s = re.sub(
+                  r"sourceCompatibility\s*=\s*JavaVersion\.\w+",
+                  "sourceCompatibility = JavaVersion.VERSION_17", s
+              )
+              s = re.sub(
+                  r"targetCompatibility\s*=\s*JavaVersion\.\w+",
+                  "targetCompatibility = JavaVersion.VERSION_17", s
+              )
+
+          p.write_text(s)
+          PY
+          
       - name: Extract project
         run: |
           unzip -o Zhivivotnoe-Android-Project.zip -d extracted
