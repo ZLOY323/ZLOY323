@@ -32,7 +32,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o Zhivivotnoe-Android-Project.zip -d extracted
+          unzip -o Zhivivotnoe-Android-Project-v1.2.zip -d extracted
           test -f extracted/Zhivivotnoe/app/build.gradle.kts
 
       - name: Build APK
