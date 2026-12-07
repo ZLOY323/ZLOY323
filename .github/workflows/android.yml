@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Zhivivotnoe-Android-Project.zip'
+      - 'Zhivivotnoe-Android-Project-v1.2.zip'
       - '.github/workflows/android.yml'
 
 permissions:
